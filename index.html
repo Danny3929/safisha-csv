@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safisha, clean a messy spreadsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <p class="brand">Safisha</p>
+    <h1>Clean a messy spreadsheet in one step.</h1>
+    <p class="lead">Drop a CSV. Names get proper capitals, Kenyan phone numbers become +254, dates become 2026-01-31, amounts lose the "KES" and commas. Empty and duplicate rows go.</p>
+  </header>
+
+  <section class="drop" id="drop">
+    <label class="btn" for="file">Choose a CSV file</label>
+    <input id="file" type="file" accept=".csv,text/csv">
+    <button type="button" id="example" class="btn-util">Try a messy example</button>
+    <p class="drop-hint">or drag the file here. It never leaves your computer.</p>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section id="result" class="result" hidden>
+    <div class="result-head">
+      <p id="summary" class="summary"></p>
+      <button type="button" id="download" class="btn">Download clean CSV</button>
+    </div>
+    <p class="legend"><span class="k changed">Fixed</span> <span class="k bad">Check by hand</span></p>
+    <div class="table-scroll" tabindex="0" aria-label="Cleaned table">
+      <table id="table"></table>
+    </div>
+  </section>
+</main>
+<footer class="foot">Demo tool by Dan M. Sample data is made up.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
